@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Brief</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+            min-height: 100vh;
+            padding: 2.5rem 1rem 4rem;
+        }
+
+        .container {
+            max-width: 660px;
+            margin: 0 auto;
+        }
+
+        /* ── Header ── */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+        .header p {
+            color: #6b7280;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        /* ── Progress ── */
+        .progress-wrap {
+            margin-bottom: 0.75rem;
+        }
+        .progress-track {
+            background: #e5e7eb;
+            border-radius: 999px;
+            height: 5px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #4f8ef7);
+            border-radius: 999px;
+            transition: width 0.4s cubic-bezier(.4,0,.2,1);
+        }
+        .step-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #9ca3af;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        /* ── Card ── */
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.07), 0 6px 20px rgba(0,0,0,0.04);
+            margin-bottom: 1rem;
+        }
+        .card + .card { margin-top: 1rem; }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.35rem;
+        }
+        .card-sub {
+            font-size: 0.85rem;
+            color: #6b7280;
+            line-height: 1.55;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ── Fields ── */
+        .field { margin-bottom: 1.2rem; }
+        .field:last-child { margin-bottom: 0; }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.4rem;
+            line-height: 1.5;
+        }
+        label .req { color: #ef4444; margin-left: 2px; }
+        label .hint {
+            font-weight: 400;
+            color: #9ca3af;
+            font-size: 0.78rem;
+            display: block;
+            margin-top: 1px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.6rem 0.85rem;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-family: inherit;
+            color: #111827;
+            background: #fff;
+            transition: border-color 0.18s, box-shadow 0.18s;
+            outline: none;
+            line-height: 1.5;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+        select { cursor: pointer; }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.875rem;
+        }
+        @media (max-width: 480px) { .two-col { grid-template-columns: 1fr; } }
+
+        /* ── Radio / checkbox options ── */
+        .opt-group { display: flex; flex-direction: column; gap: 0.45rem; }
+
+        .opt-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.65rem 0.875rem;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+            font-size: 0.85rem;
+            color: #374151;
+            user-select: none;
+            line-height: 1.4;
+        }
+        .opt-item:hover { border-color: #93c5fd; background: #f0f7ff; }
+        .opt-item.sel { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; font-weight: 500; }
+        .opt-item input { width: auto; flex-shrink: 0; margin-top: 2px; accent-color: #2563eb; }
+
+        /* ── Tag pills ── */
+        .tag-wrap { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+        .tag {
+            padding: 0.35rem 0.8rem;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: #374151;
+            user-select: none;
+        }
+        .tag:hover { border-color: #93c5fd; background: #f0f7ff; }
+        .tag.sel { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+        /* ── Checklist ── */
+        .checklist { display: flex; flex-direction: column; gap: 0.45rem; }
+        .chk-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.7rem 0.875rem;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+            user-select: none;
+        }
+        .chk-item:hover { border-color: #93c5fd; background: #f9fafb; }
+        .chk-item.sel { border-color: #2563eb; background: #eff6ff; }
+        .chk-item input { width: 16px; height: 16px; flex-shrink: 0; accent-color: #2563eb; }
+        .chk-item span { font-size: 0.85rem; color: #374151; }
+        .chk-item.sel span { color: #1d4ed8; font-weight: 500; }
+
+        /* ── Divider ── */
+        .divider { height: 1px; background: #f3f4f6; margin: 1.25rem 0; }
+
+        /* ── Conditional field ── */
+        .conditional { display: none; margin-top: 0.65rem; }
+        .conditional.show { display: block; }
+
+        /* ── Nav buttons ── */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.25rem;
+            gap: 0.75rem;
+        }
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: all 0.18s;
+            white-space: nowrap;
+        }
+        .btn-back {
+            background: transparent;
+            color: #6b7280;
+            border: 1.5px solid #e5e7eb;
+        }
+        .btn-back:hover { background: #f9fafb; color: #374151; border-color: #d1d5db; }
+        .btn-next {
+            background: #2563eb;
+            color: #fff;
+            margin-left: auto;
+            min-width: 120px;
+        }
+        .btn-next:hover { background: #1d4ed8; }
+        .btn-submit {
+            background: #059669;
+            color: #fff;
+            margin-left: auto;
+            min-width: 160px;
+        }
+        .btn-submit:hover { background: #047857; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* ── Steps ── */
+        .step { display: none; }
+        .step.active { display: block; }
+
+        /* ── Success ── */
+        #step-done { display: none; }
+        #step-done.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .success-icon {
+            width: 68px; height: 68px;
+            background: #d1fae5;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.25rem;
+        }
+        #step-done h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
+        #step-done p { color: #6b7280; font-size: 0.875rem; line-height: 1.65; max-width: 420px; }
+
+        /* ── Error state ── */
+        .field-error {
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 0 3px rgba(239,68,68,0.1) !important;
+        }
+        .err-msg {
+            font-size: 0.78rem;
+            color: #ef4444;
+            margin-top: 0.3rem;
+            display: none;
+        }
+        .err-msg.show { display: block; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Website Brief</h1>
+        <p>Help me understand exactly what you need. The more detail you give here, the faster I can bring your vision to life — and the fewer back-and-forths we'll need.</p>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width:14%"></div>
+        </div>
+        <div class="step-label">
+            <span id="stepName">About You</span>
+            <span id="stepCount">Step 1 of 7</span>
+        </div>
+    </div>
+
+    <form id="briefForm" novalidate>
+
+        <!-- ═══════════════════════════════════════ STEP 1: About You -->
+        <div class="step active" id="step-1">
+            <div class="card">
+                <div class="card-title">About you</div>
+                <div class="card-sub">Basic details so I know who this brief is from.</div>
+
+                <div class="two-col">
+                    <div class="field">
+                        <label>First name <span class="req">*</span></label>
+                        <input type="text" name="first_name" placeholder="Jane" data-req>
+                    </div>
+                    <div class="field">
+                        <label>Last name <span class="req">*</span></label>
+                        <input type="text" name="last_name" placeholder="Smith" data-req>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Your email address <span class="req">*</span></label>
+                    <input type="email" name="client_email" placeholder="jane@example.com" data-req>
+                </div>
+                <div class="two-col">
+                    <div class="field">
+                        <label>Phone <span style="font-weight:400;color:#9ca3af">(optional)</span></label>
+                        <input type="tel" name="phone" placeholder="+27 82 000 0000">
+                    </div>
+                    <div class="field">
+                        <label>Business / project name</label>
+                        <input type="text" name="business_name" placeholder="Acme Studio">
+                    </div>
+                </div>
+            </div>
+            <div class="nav">
+                <div></div>
+                <button type="button" class="btn btn-next" onclick="next()">Next →</button>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════ STEP 2: Purpose -->
+        <div class="step" id="step-2">
+            <div class="card">
+                <div class="card-title">What's this page for?</div>
+                <div class="card-sub">Understanding the purpose and audience shapes every decision I make.</div>
+
+                <div class="field">
+                    <label>What is this page for? <span class="req">*</span>
+                        <span class="hint">e.g. sell a product, showcase my portfolio, collect leads, inform clients about my services…</span>
+                    </label>
+                    <textarea name="page_purpose" placeholder="This page is for…" data-req></textarea>
+                </div>
+                <div class="field">
+                    <label>Who is your target audience? <span class="req">*</span>
+                        <span class="hint">Think about their age, background, what they already know about you, what they care about.</span>
+                    </label>
+                    <textarea name="target_audience" placeholder="My audience is…" data-req></textarea>
+                </div>
+                <div class="field">
+                    <label>What is the single most important thing a visitor should <em>do</em> or <em>feel</em> after seeing this page? <span class="req">*</span></label>
+                    <textarea name="primary_goal" placeholder="I want visitors to…" data-req></textarea>
+                </div>
+            </div>
+            <div class="nav">
+                <button type="button" class="btn btn-back" onclick="back()">← Back</button>
+                <button type="button" class="btn btn-next" onclick="next()">Next →</button>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════ STEP 3: Structure -->
+        <div class="step" id="step-3">
+            <div class="card">
+                <div class="card-title">Structure & navigation</div>
+                <div class="card-sub">Let's map out exactly what the page contains and how it's organised.</div>
+
+                <div class="field">
+                    <label>Single scrolling page or multiple pages?</label>
+                    <div class="opt-group" id="grp-page_type">
+                        <div class="opt-item" onclick="pick(this,'page_type','Single scrolling page — everything in one long page')">
+                            <input type="radio" name="page_type" value="Single scrolling page"> Single scrolling page — everything in one long page
+                        </div>
+                        <div class="opt-item" onclick="pick(this,'page_type','Multiple pages with their own URLs and navigation')">
+                            <input type="radio" name="page_type" value="Multiple pages"> Multiple pages with their own URLs and navigation
+                        </div>
+                        <div class="opt-item" onclick="pick(this,'page_type',\"Not sure yet — let's discuss\")">
+                            <input type="radio" name="page_type" value="Not sure"> Not sure yet — let's discuss
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="field">
+                    <label>List the sections you want, in order <span class="req">*</span>
+                        <span class="hint">Put one per line. e.g. Hero banner → About me → Services → Testimonials → Contact → Footer</span>
+                    </label>
+                    <textarea name="sections" style="min-height:130px"
+                        placeholder="1. Hero banner&#10;2. About&#10;3. Services&#10;4. Testimonials&#10;5. Contact form&#10;6. Footer" data-req></textarea>
+                </div>
+
+                <div class="field">
+                    <label>Do you want a navigation menu at the top?</label>
+                    <div class="opt-group" id="grp-nav_menu">
+                        <div class="opt-item" onclick="pick(this,'nav_menu','Yes — links to each section, stays at the top when scrolling')">
+                            <input type="radio" name="nav_menu" value="Yes sticky"> Yes — links to each section, stays fixed at the top when you scroll
+                        </div>
+                        <div class="opt-item" onclick="pick(this,'nav_menu','Yes — links to each section, normal position')">
+                            <input type="radio" name="nav_menu" value="Yes normal"> Yes — links to each section, normal position
+                        </div>
+                        <div class="opt-item" onclick="pick(this,'nav_menu','No navigation menu needed')">
+                            <input type="radio" name="nav_menu" value="No"> No navigation menu needed
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>What should go in the footer?
+                        <span class="hint">e.g. contact email, social media links, copyright text, links to other pages</span>
+                    </label>
+                    <textarea name="footer_content" placeholder="Footer should include…"></textarea>
+                </div>
+            </div>
+            <div class="nav">
+                <button type="button" class="btn btn-back" onclick="back()">← Back</button>
+                <button type="button" class="btn btn-next" onclick="next()">Next →</button>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════ STEP 4: Look & Feel -->
+        <div class="step" id="step-4">
+            <div class="card">
+                <div class="card-title">Look & feel</div>
+                <div class="card-sub">Help me understand the visual direction you have in mind.</div>
+
+                <div class="field">
+                    <label>Share 2–3 websites you like, and say what you like about each one <span class="req">*</span>
+                        <span class="hint">They don't need to be in your industry — just sites whose style you admire.</span>
+                    </label>
+                    <textarea name="website_examples" style="min-height:130px"
+                        placeholder="1. https://example.com — I love the clean layout and use of white space&#10;2. https://example2.com — The colour palette feels modern and fresh&#10;3. https://example3.com — The photography style is what I'm after" data-req></textarea>
+                </div>
+
+                <div class="field">
+                    <label>Do you have brand colours?</label>
+                    <div class="opt-group" id="grp-has_colors">
+                        <div class="opt-item" onclick="pick(this,'has_colors','Yes'); toggle('colors_input', true)">
+                            <input type="radio" name="has_colors" value="Yes"> Yes — I'll provide them below
+                        </div>
+                        <div class="opt-item" onclick="pick(this,'has_colors','No'); toggle('colors_input', false)">
+                            <input type="radio" name="has_colors" value="No"> No — use your judgement based on my examples
+                        </div>
+                    </div>
+                    <div class="conditional" id="colors_input">
+                        <input type="text" name="brand_colors" placeholder="e.g. #2563EB (blue), #F9FAFB (light grey), #111827 (dark)">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>What mood or feeling should the page give off?
+                        <span class="hint">Select all that apply.</span>
+                    </label>
+                    <div class="tag-wrap" id="mood_tags">
+                        <div class="tag" onclick="pill(this,'mood')">Professional</div>
+                        <div class="tag" onclick="pill(this,'mood')">Playful</div>
+                        <div class="tag" onclick="pill(this,'mood')">Luxurious</div>
+                        <div class="tag" onclick="pill(this,'mood')">Trustworthy</div>
+                        <div class="tag" onclick="pill(this,'mood')">Minimal</div>
+                        <div class="tag" onclick="pill(this,'mood')">Bold</div>
+                        <div class="tag" onclick="pill(this,'mood')">Warm</div>
+                        <div class="tag" onclick="pill(this,'mood')">Energetic</div>
+                        <div class="tag" onclick="pill(this,'mood')">Elegant</div>
+                        <div class="tag" onclick="pill(this,'mood')">Friendly</div>
+                        <div class="tag" onclick="pill(this,'mood')">Corporate</div>
+                        <div class="tag" onclick="pill(this,'mood')">Creative</div>
+                    </div>
+                    <input type="hidden" name="mood" id="mood_val">
+                </div>
+
+                <div class="field">
+                    <label>Anything else about the look?
+                        <span class="hint">Colours to avoid, styles you dislike, things that are non-negotiable.</span>
+                    </label>
+                    <textarea name="look_notes" placeholder="I don't want anything too dark… please no stock photos of people shaking hands…"></textarea>
+                </div>
+            </div>
+            <div class="nav">
+                <button type="button" class="btn btn-back" onclick="back()">← Back</button>
+                <button type="button" class="btn btn-next" onclick="next()">Next →</button>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════ STEP 5: Content -->
+        <div class="step" id="step-5">
+            <div class="card">
+                <div class="card-title">Content</div>
+                <div class="card-sub">What text, images, and media does the page need?</div>
+
+                <div class="field">
+                    <label>What should your main headline say?
+                        <span class="hint">The very first thing visitors read when they land on the page.</span>
+                    </label>
+                    <input type="text" name="headline" placeholder="e.g. Beautiful interiors, delivered on time">
+                </div>
+
+                <div class="field">
+                    <label>What should the main call-to-action button say, and where does it go?</label>
+                    <input type="text" name="cta" placeholder="e.g. 'Book a free call' → opens my Calendly link">
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="field">
+                    <label>Do you have all your written copy ready?</label>
+                    <div class="opt-group" id="grp-copy_status">
+                        <div class="opt-item" onclick="pick(this,'copy_status','Yes — I will provide all the text')">
+                            <input type="radio" name="copy_status" value="Yes"> Yes — I will provide all the text
+                        </div>
+                        <div class="opt-item" onclick="pick(this,'copy_status','Partially — I have rough notes for most sections')">
+                            <input type="radio" name="copy_status" value="Partial"> Partially — I have rough notes for most sections
+                        </div>
+                        <div class="opt-item" onclick="pick(this,'copy_status','No — I need help writing it')">
+                            <input type="radio" name="copy_status" value="No"> No — I need help writing it
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Do you have a logo?</label>
+                    <div class="opt-group" id="grp-logo_status">
+                        <div class="opt-item" onclick="pick(this,'logo_status','Yes — I will provide a PNG or SVG file')">
+                            <input type="radio" name="logo_status" value="Yes"> Yes — I'll provide a PNG or SVG file
+                        </div>
+                        <div class="opt-item" onclick="pick(this,'logo_status','I have one but it needs updating')">
+                            <input type="radio" name="logo_status" value="Needs update"> I have one but it needs updating / improving
+                        </div>
+                        <div class="opt-item" onclick="pick(this,'logo_status',\"No — I don't have one yet\")">
+                            <input type="radio" name="logo_status" value="No"> No — I don't have one yet
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Do you have photos or images for the page?</label>
+                    <div class="opt-group" id="grp-images_status">
+                        <div class="opt-item" onclick="pick(this,'images_status','Yes — I will provide all images, labelled by section')">
+                            <input type="radio" name="images_status" value="Yes"> Yes — I'll provide all images, labelled by section
+                        </div>
+                        <div class="opt-item" onclick="pick(this,'images_status','Some — I have a few but may need more sourced')">
+                            <input type="radio" name="images_status" value="Some"> Some — I have a few but may need more sourced
+                        </div>
+                        <div class="opt-item" onclick="pick(this,'images_status','No — please source or suggest images for me')">
+                            <input type="radio" name="images_status" value="No"> No — please source or suggest images for me
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="field">
+                    <label>If there's a contact form, what fields should it have?
+                        <span class="hint">Leave blank if you don't need a form.</span>
+                    </label>
+                    <input type="text" name="form_fields" placeholder="e.g. Name, Email, Phone, Message, Budget range">
+                </div>
+
+                <div class="field">
+                    <label>Where should form submissions go?
+                        <span class="hint">The email address that receives enquiries.</span>
+                    </label>
+                    <input type="email" name="form_destination" placeholder="your@email.com">
+                </div>
+            </div>
+            <div class="nav">
+                <button type="button" class="btn btn-back" onclick="back()">← Back</button>
+                <button type="button" class="btn btn-next" onclick="next()">Next →</button>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════ STEP 6: Practical -->
+        <div class="step" id="step-6">
+            <div class="card">
+                <div class="card-title">Functionality & practical details</div>
+                <div class="card-sub">The logistics that keep the project on track.</div>
+
+                <div class="field">
+                    <label>Does the page need to connect to or embed anything?
+                        <span class="hint">Select all that apply.</span>
+                    </label>
+                    <div class="tag-wrap" id="int_tags">
+                        <div class="tag" onclick="pill(this,'integrations')">Instagram feed</div>
+                        <div class="tag" onclick="pill(this,'integrations')">Google Maps</div>
+                        <div class="tag" onclick="pill(this,'integrations')">Booking / calendar</div>
+                        <div class="tag" onclick="pill(this,'integrations')">Payment / checkout</div>
+                        <div class="tag" onclick="pill(this,'integrations')">WhatsApp button</div>
+                        <div class="tag" onclick="pill(this,'integrations')">Newsletter signup</div>
+                        <div class="tag" onclick="pill(this,'integrations')">Live chat</div>
+                        <div class="tag" onclick="pill(this,'integrations')">Google Analytics</div>
+                        <div class="tag" onclick="pill(this,'integrations')">Video embed</div>
+                        <div class="tag" onclick="pill(this,'integrations')">None</div>
+                    </div>
+                    <input type="hidden" name="integrations" id="int_val">
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="field">
+                    <label>Do you have a domain name already?</label>
+                    <div class="opt-group" id="grp-domain_status">
+                        <div class="opt-item" onclick="pick(this,'domain_status','Yes'); toggle('domain_input', true)">
+                            <input type="radio" name="domain_status" value="Yes"> Yes — I already have one
+                        </div>
+                        <div class="opt-item" onclick="pick(this,'domain_status','No — I need one'); toggle('domain_input', false)">
+                            <input type="radio" name="domain_status" value="No"> No — I need help getting one
+                        </div>
+                    </div>
+                    <div class="conditional" id="domain_input">
+                        <input type="text" name="domain_name" placeholder="e.g. www.mybusiness.com">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Who will update the content after launch?</label>
+                    <div class="opt-group" id="grp-updates">
+                        <div class="opt-item" onclick="pick(this,'updates','Me — I want to be able to edit it myself')">
+                            <input type="radio" name="updates" value="Me"> Me — I want to be able to edit it myself
+                        </div>
+                        <div class="opt-item" onclick="pick(this,'updates','You — I will reach out when I need changes')">
+                            <input type="radio" name="updates" value="You"> You — I will reach out when I need changes
+                        </div>
+                        <div class="opt-item" onclick="pick(this,'updates',\"Not sure yet\")">
+                            <input type="radio" name="updates" value="Unsure"> Not sure yet
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Deadline</label>
+                    <input type="text" name="deadline" placeholder="e.g. End of June, or ASAP">
+                </div>
+            </div>
+            <div class="nav">
+                <button type="button" class="btn btn-back" onclick="back()">← Back</button>
+                <button type="button" class="btn btn-next" onclick="next()">Next →</button>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════ STEP 7: Files & Wrap-up -->
+        <div class="step" id="step-7">
+            <div class="card">
+                <div class="card-title">Files you're providing</div>
+                <div class="card-sub">Tick everything you'll be sending over once this brief is submitted. Any unticked items will need to be discussed before work can begin.</div>
+
+                <div class="checklist" id="files_list">
+                    <div class="chk-item" onclick="chk(this,'files')">
+                        <input type="checkbox" value="Logo (PNG with transparent background or SVG)">
+                        <span>Logo (PNG with transparent background, or SVG)</span>
+                    </div>
+                    <div class="chk-item" onclick="chk(this,'files')">
+                        <input type="checkbox" value="Brand colours (hex codes)">
+                        <span>Brand colours (hex codes)</span>
+                    </div>
+                    <div class="chk-item" onclick="chk(this,'files')">
+                        <input type="checkbox" value="All written copy, organised by section">
+                        <span>All written copy, organised by section</span>
+                    </div>
+                    <div class="chk-item" onclick="chk(this,'files')">
+                        <input type="checkbox" value="Photos and images, labelled by section">
+                        <span>Photos and images, labelled by section</span>
+                    </div>
+                    <div class="chk-item" onclick="chk(this,'files')">
+                        <input type="checkbox" value="Domain name / hosting access details">
+                        <span>Domain name / hosting access details</span>
+                    </div>
+                </div>
+                <input type="hidden" name="files_providing" id="files_val">
+            </div>
+
+            <div class="card">
+                <div class="field">
+                    <label>Anything else you'd like me to know?</label>
+                    <textarea name="additional_notes" style="min-height:110px"
+                        placeholder="Any extra context, constraints, references, or things that matter to you that I haven't asked about…"></textarea>
+                </div>
+            </div>
+
+            <div class="nav">
+                <button type="button" class="btn btn-back" onclick="back()">← Back</button>
+                <button type="submit" class="btn btn-submit" id="submitBtn">Submit brief ✓</button>
+            </div>
+        </div>
+
+    </form>
+
+    <!-- ═══════════════════════════════════════ SUCCESS -->
+    <div id="step-done">
+        <div class="card" style="text-align:center;padding:3rem 2rem;width:100%">
+            <div class="success-icon">✓</div>
+            <h2>Brief received — thank you!</h2>
+            <p style="margin-top:0.5rem">I'll review everything and be in touch soon to confirm next steps.<br>If you have files to send over (logo, images, copy), just reply to the confirmation email.</p>
+        </div>
+    </div>
+
+</div><!-- /container -->
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// CONFIGURATION — replace with your Formspree endpoint
+// 1. Go to https://formspree.io and sign up (free)
+// 2. Create a new form → set your receiving email to the address you want
+// 3. Copy the endpoint (looks like https://formspree.io/f/xxxxxxxx)
+// 4. Paste it below, replacing YOUR_FORM_ID
+// ─────────────────────────────────────────────────────────────────────────────
+const ENDPOINT = 'https://formspree.io/f/xredrnnp';
+// ─────────────────────────────────────────────────────────────────────────────
+
+const STEPS = 7;
+const STEP_NAMES = ['About You','Purpose','Structure','Look & Feel','Content','Practical','Files'];
+let current = 1;
+
+function updateProgress() {
+    const pct = Math.round((current / STEPS) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('stepCount').textContent = `Step ${current} of ${STEPS}`;
+    document.getElementById('stepName').textContent = STEP_NAMES[current - 1];
+}
+
+function showStep(n) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById('step-' + n);
+    if (el) el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function validate(n) {
+    const step = document.getElementById('step-' + n);
+    let ok = true;
+    step.querySelectorAll('[data-req]').forEach(f => {
+        if (!f.value.trim()) {
+            f.classList.add('field-error');
+            ok = false;
+            f.addEventListener('input', () => f.classList.remove('field-error'), { once: true });
+        }
+    });
+    if (!ok) {
+        const first = step.querySelector('.field-error');
+        if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return ok;
+}
+
+function next() {
+    if (!validate(current)) return;
+    if (current < STEPS) { current++; showStep(current); updateProgress(); }
+}
+
+function back() {
+    if (current > 1) { current--; showStep(current); updateProgress(); }
+}
+
+// ── Radio pick ──
+function pick(el, name, label) {
+    const grp = document.getElementById('grp-' + name);
+    if (grp) grp.querySelectorAll('.opt-item').forEach(i => i.classList.remove('sel'));
+    el.classList.add('sel');
+    const r = el.querySelector('input[type=radio]');
+    if (r) { r.checked = true; r.value = label; }
+}
+
+// ── Tag pill toggle ──
+function pill(el, hiddenId) {
+    el.classList.toggle('sel');
+    const wrap = el.closest('.tag-wrap') || el.parentElement;
+    const vals = [...wrap.querySelectorAll('.tag.sel')].map(t => t.textContent.trim());
+    document.getElementById(hiddenId === 'mood' ? 'mood_val' : 'int_val').value = vals.join(', ') || 'None selected';
+}
+
+// ── Checklist toggle ──
+function chk(el) {
+    el.classList.toggle('sel');
+    const cb = el.querySelector('input[type=checkbox]');
+    if (cb) cb.checked = !cb.checked;
+    const vals = [...document.querySelectorAll('#files_list .chk-item.sel')]
+        .map(i => i.querySelector('span').textContent.trim());
+    document.getElementById('files_val').value = vals.length ? vals.join(' | ') : 'None ticked';
+}
+
+// ── Conditional show/hide ──
+function toggle(id, show) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('show', show);
+}
+
+// ── Form submit ──
+document.getElementById('briefForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    if (!validate(7)) return;
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    // Make sure hidden fields are populated
+    if (!document.getElementById('mood_val').value)
+        document.getElementById('mood_val').value = 'None selected';
+    if (!document.getElementById('int_val').value)
+        document.getElementById('int_val').value = 'None selected';
+    if (!document.getElementById('files_val').value)
+        document.getElementById('files_val').value = 'None ticked';
+
+    try {
+        const res = await fetch(ENDPOINT, {
+            method: 'POST',
+            body: new FormData(this),
+            headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+            document.getElementById('briefForm').style.display = 'none';
+            document.querySelector('.progress-wrap').style.display = 'none';
+            document.getElementById('step-done').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            throw new Error();
+        }
+    } catch {
+        btn.textContent = 'Submit brief ✓';
+        btn.disabled = false;
+        alert('Something went wrong — please try again, or email your answers directly.');
+    }
+});
+</script>
+</body>
+</html>
