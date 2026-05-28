@@ -10,8 +10,8 @@
 
         body {
             font-family: 'Inter', system-ui, sans-serif;
-            background: #f3f4f6;
-            color: #111827;
+            background: #F7F1E6;
+            color: #3D4A36;
             min-height: 100vh;
             padding: 2.5rem 1rem 4rem;
         }
@@ -33,7 +33,7 @@
             margin-bottom: 0.5rem;
         }
         .header p {
-            color: #6b7280;
+            color: #8FA1B2;
             font-size: 0.9rem;
             line-height: 1.65;
             max-width: 480px;
@@ -45,14 +45,14 @@
             margin-bottom: 0.75rem;
         }
         .progress-track {
-            background: #e5e7eb;
+            background: #E8D8D4;
             border-radius: 999px;
             height: 5px;
             overflow: hidden;
         }
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #2563eb, #4f8ef7);
+            background: linear-gradient(90deg, #C26D53, #D4896E);
             border-radius: 999px;
             transition: width 0.4s cubic-bezier(.4,0,.2,1);
         }
@@ -60,7 +60,7 @@
             display: flex;
             justify-content: space-between;
             font-size: 0.75rem;
-            color: #9ca3af;
+            color: #A3AE9A;
             font-weight: 500;
             margin-top: 0.5rem;
             letter-spacing: 0.03em;
@@ -85,7 +85,7 @@
         }
         .card-sub {
             font-size: 0.85rem;
-            color: #6b7280;
+            color: #8FA1B2;
             line-height: 1.55;
             margin-bottom: 1.5rem;
         }
@@ -98,14 +98,14 @@
             display: block;
             font-size: 0.85rem;
             font-weight: 600;
-            color: #374151;
+            color: #4E5A46;
             margin-bottom: 0.4rem;
             line-height: 1.5;
         }
         label .req { color: #ef4444; margin-left: 2px; }
         label .hint {
             font-weight: 400;
-            color: #9ca3af;
+            color: #A3AE9A;
             font-size: 0.78rem;
             display: block;
             margin-top: 1px;
@@ -118,19 +118,19 @@
         textarea {
             width: 100%;
             padding: 0.6rem 0.85rem;
-            border: 1.5px solid #e5e7eb;
+            border: 1.5px solid #E0D5CC;
             border-radius: 8px;
             font-size: 0.875rem;
             font-family: inherit;
-            color: #111827;
+            color: #3D4A36;
             background: #fff;
             transition: border-color 0.18s, box-shadow 0.18s;
             outline: none;
             line-height: 1.5;
         }
         input:focus, textarea:focus, select:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+            border-color: #C26D53;
+            box-shadow: 0 0 0 3px rgba(194,109,83,0.15);
         }
         textarea {
             resize: vertical;
@@ -153,34 +153,34 @@
             align-items: flex-start;
             gap: 0.65rem;
             padding: 0.65rem 0.875rem;
-            border: 1.5px solid #e5e7eb;
+            border: 1.5px solid #E0D5CC;
             border-radius: 8px;
             cursor: pointer;
             transition: border-color 0.15s, background 0.15s;
             font-size: 0.85rem;
-            color: #374151;
+            color: #4E5A46;
             user-select: none;
             line-height: 1.4;
         }
-        .opt-item:hover { border-color: #93c5fd; background: #f0f7ff; }
-        .opt-item.sel { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; font-weight: 500; }
-        .opt-item input { width: auto; flex-shrink: 0; margin-top: 2px; accent-color: #2563eb; }
+        .opt-item:hover { border-color: #E8C5C0; background: #FDF0ED; }
+        .opt-item.sel { border-color: #C26D53; background: #FAE8E4; color: #A3524A; font-weight: 500; }
+        .opt-item input { width: auto; flex-shrink: 0; margin-top: 2px; accent-color: #C26D53; }
 
         /* ── Tag pills ── */
         .tag-wrap { display: flex; flex-wrap: wrap; gap: 0.45rem; }
         .tag {
             padding: 0.35rem 0.8rem;
-            border: 1.5px solid #e5e7eb;
+            border: 1.5px solid #E0D5CC;
             border-radius: 999px;
             font-size: 0.8rem;
             font-weight: 500;
             cursor: pointer;
             transition: all 0.15s;
-            color: #374151;
+            color: #4E5A46;
             user-select: none;
         }
-        .tag:hover { border-color: #93c5fd; background: #f0f7ff; }
-        .tag.sel { background: #2563eb; border-color: #2563eb; color: #fff; }
+        .tag:hover { border-color: #E8C5C0; background: #FDF0ED; }
+        .tag.sel { background: #C26D53; border-color: #C26D53; color: #fff; }
 
         /* ── Checklist ── */
         .checklist { display: flex; flex-direction: column; gap: 0.45rem; }
@@ -195,14 +195,14 @@
             transition: all 0.15s;
             user-select: none;
         }
-        .chk-item:hover { border-color: #93c5fd; background: #f9fafb; }
-        .chk-item.sel { border-color: #2563eb; background: #eff6ff; }
-        .chk-item input { width: 16px; height: 16px; flex-shrink: 0; accent-color: #2563eb; }
-        .chk-item span { font-size: 0.85rem; color: #374151; }
-        .chk-item.sel span { color: #1d4ed8; font-weight: 500; }
+        .chk-item:hover { border-color: #E8C5C0; background: #FDF6F4; }
+        .chk-item.sel { border-color: #C26D53; background: #FAE8E4; }
+        .chk-item input { width: 16px; height: 16px; flex-shrink: 0; accent-color: #C26D53; }
+        .chk-item span { font-size: 0.85rem; color: #4E5A46; }
+        .chk-item.sel span { color: #A3524A; font-weight: 500; }
 
         /* ── Divider ── */
-        .divider { height: 1px; background: #f3f4f6; margin: 1.25rem 0; }
+        .divider { height: 1px; background: #F0E8E2; margin: 1.25rem 0; }
 
         /* ── Conditional field ── */
         .conditional { display: none; margin-top: 0.65rem; }
@@ -229,24 +229,24 @@
         }
         .btn-back {
             background: transparent;
-            color: #6b7280;
-            border: 1.5px solid #e5e7eb;
+            color: #8FA1B2;
+            border: 1.5px solid #E0D5CC;
         }
-        .btn-back:hover { background: #f9fafb; color: #374151; border-color: #d1d5db; }
+        .btn-back:hover { background: #FAF5F2; color: #4E5A46; border-color: #D4C4BB; }
         .btn-next {
-            background: #2563eb;
+            background: #C26D53;
             color: #fff;
             margin-left: auto;
             min-width: 120px;
         }
-        .btn-next:hover { background: #1d4ed8; }
+        .btn-next:hover { background: #A85A42; }
         .btn-submit {
-            background: #059669;
+            background: #4E5A46;
             color: #fff;
             margin-left: auto;
             min-width: 160px;
         }
-        .btn-submit:hover { background: #047857; }
+        .btn-submit:hover { background: #3D4A36; }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
         /* ── Steps ── */
@@ -263,14 +263,14 @@
         }
         .success-icon {
             width: 68px; height: 68px;
-            background: #d1fae5;
+            background: #E8C5C0;
             border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             font-size: 2rem;
             margin-bottom: 1.25rem;
         }
         #step-done h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
-        #step-done p { color: #6b7280; font-size: 0.875rem; line-height: 1.65; max-width: 420px; }
+        #step-done p { color: #8FA1B2; font-size: 0.875rem; line-height: 1.65; max-width: 420px; }
 
         /* ── Error state ── */
         .field-error {
@@ -330,7 +330,7 @@
                 </div>
                 <div class="two-col">
                     <div class="field">
-                        <label>Phone <span style="font-weight:400;color:#9ca3af">(optional)</span></label>
+                        <label>Phone <span style="font-weight:400;color:#A3AE9A">(optional)</span></label>
                         <input type="tel" name="phone" placeholder="+27 82 000 0000">
                     </div>
                     <div class="field">
